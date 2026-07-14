@@ -1,0 +1,59 @@
+# ========== 敏感文件（全项目通用） ==========
+# 环境配置（含密钥，严禁提交）
+.env
+**/.env
+支付宝密钥*/
+
+# ========== 后端 Go (limaorizhi-duanjuhd) ==========
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.log
+backend.log
+backend_err.log
+uploads/
+vendor/
+
+# ========== 前端 Vue (duanjugl) ==========
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ========== Android (limaorizhi-duanjuAd) ==========
+.gradle/
+build/
+*.apk
+*.aab
+*.keystore
+*.jks
+local.properties
+
+# ========== 微信小程序 (limaorizhi-duanjuWX) ==========
+miniprogram_npm/
+
+# ========== IDE / OS ==========
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ========== 临时文件 ==========
+*.tmp
+*.bak
+diag*.ps1
+diag*.txt
+err.txt
+out.txt
+run-*.ps1
+run_*.ps1
+start-*.ps1
