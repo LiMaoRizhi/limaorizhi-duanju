@@ -1,0 +1,236 @@
+/* pages/vip/vip.wxss — VIP会员页（简洁风格，对齐Android端） */
+
+.vip-page {
+  height: 100vh;
+  background: var(--color-surface);
+}
+
+/* ========== 导航栏 ========== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1rpx solid var(--color-glass-border);
+}
+.nav-content {
+  height: 44px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 32rpx;
+}
+.nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-on-primary);
+  margin-left: 16rpx;
+}
+
+/* ========== 内容区 ========== */
+.content-scroll {
+  height: 100vh;
+}
+
+/* ========== VIP 横幅 ========== */
+.vip-banner {
+  margin: 24rpx;
+  padding: 48rpx 24rpx;
+  background: linear-gradient(135deg, #2a1a00 0%, #1a0d00 100%);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.vip-banner-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: #ffffff;
+}
+.vip-banner-sub {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8rpx;
+}
+
+/* ========== 钻石余额栏 ========== */
+.diamond-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 24rpx 24rpx;
+  padding: 24rpx 32rpx;
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+}
+.diamond-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+}
+.diamond-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.diamond-text {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: #1abc9c;
+}
+.diamond-link {
+  font-size: var(--text-sm);
+  color: var(--color-on-primary-variant);
+}
+
+/* ========== Section 标题 ========== */
+.section-title {
+  display: block;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-on-primary);
+  margin: 24rpx 24rpx 12rpx;
+}
+
+/* ========== 套餐列表 ========== */
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 0 24rpx;
+}
+.plan-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 32rpx;
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+  border: 2rpx solid transparent;
+}
+.plan-card.selected {
+  border-color: var(--color-primary);
+}
+.plan-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.plan-name {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+.plan-desc {
+  font-size: var(--text-xs);
+  color: var(--color-on-primary-variant);
+}
+.plan-price-row {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+.plan-price {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.plan-original {
+  font-size: var(--text-sm);
+  color: var(--color-on-primary-variant);
+  text-decoration: line-through;
+}
+.plan-buy-btn {
+  padding: 16rpx 48rpx;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+.plan-buy-btn text {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ========== 钻石兑换 ========== */
+.exchange-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 0 24rpx;
+}
+.exchange-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+}
+.exchange-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.exchange-days {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+.exchange-diamond-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+}
+.exchange-diamond-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+.exchange-diamond {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #1abc9c;
+}
+.exchange-btn {
+  padding: 16rpx 48rpx;
+  background: var(--color-surface-variant);
+  border-radius: var(--radius-full);
+}
+.exchange-btn text {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+
+/* ========== 会员特权 ========== */
+.privilege-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 0 24rpx;
+}
+.privilege-item {
+  font-size: var(--text-base);
+  color: var(--color-on-primary-variant);
+}

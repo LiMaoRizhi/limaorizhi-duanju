@@ -1,0 +1,147 @@
+/* pages/category/category.wxss */
+.page {
+  height: 100vh;
+  background: var(--color-background);
+}
+
+/* ========== 顶部毛玻璃导航栏 ========== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 44px;
+}
+
+/* 正常模式 */
+.nav-normal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 44px;
+  padding: 0 12rpx;
+}
+.category-scroll {
+  flex: 1;
+  height: 44px;
+}
+.category-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+  padding: 0 12rpx;
+  height: 44px;
+}
+.category-tag {
+  padding: 8rpx 24rpx;
+  border-radius: var(--radius-full);
+  font-size: var(--text-base);
+  color: var(--color-on-primary-variant);
+  white-space: nowrap;
+}
+.category-tag.active {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+.search-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-icon-img {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 搜索模式 */
+.nav-search {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 44px;
+  padding: 0 24rpx;
+  gap: 16rpx;
+}
+.search-back {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.back-icon-img {
+  width: 40rpx;
+  height: 40rpx;
+}
+.clear-icon-img {
+  width: 32rpx;
+  height: 32rpx;
+}
+.search-input {
+  flex: 1;
+  height: 64rpx;
+  background: var(--color-surface-variant);
+  border-radius: var(--radius-full);
+  padding: 0 32rpx;
+  font-size: var(--text-base);
+}
+.search-clear {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-primary-variant);
+}
+
+/* ========== 短剧网格 ========== */
+.grid-scroll {
+  height: calc(100vh - 64px);
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 24rpx;
+  gap: 24rpx;
+}
+.grid-item {
+  width: calc(50% - 12rpx);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.grid-cover {
+  width: 100%;
+  height: 480rpx;
+  background: var(--color-surface-variant);
+}
+.grid-info {
+  padding: 16rpx;
+}
+.grid-title {
+  font-size: var(--text-base);
+  color: var(--color-on-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grid-sub {
+  font-size: var(--text-xs);
+  color: var(--color-on-primary-variant);
+  margin-top: 8rpx;
+  display: block;
+}
+.list-footer {
+  padding: 32rpx;
+  text-align: center;
+}
+.list-footer-text {
+  font-size: var(--text-sm);
+  color: var(--color-on-primary-variant);
+}

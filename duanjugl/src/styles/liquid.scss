@@ -1,0 +1,10 @@
+// 液态光斑公共 mixin —— Login / MainLayout 共用
+// @keyframes 定义在 global.scss 中（全局唯一，避免各组件 scoped 样式重复定义造成覆盖冲突）
+// 各组件自行定义 .blob-N 的尺寸/颜色/位置/动画绑定
+
+@mixin liquid-blob-base {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  will-change: transform, border-radius;
+}

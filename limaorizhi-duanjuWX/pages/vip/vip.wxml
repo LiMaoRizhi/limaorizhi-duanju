@@ -1,0 +1,86 @@
+<!-- pages/vip/vip.wxml -->
+<view class="vip-page">
+  <!-- 导航栏 -->
+  <view class="nav-bar" style="padding-top:{{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-back" bind:tap="onBack">
+        <image class="nav-back-icon" src="{{icons.arrowBack}}" mode="aspectFit" />
+      </view>
+      <text class="nav-title">会员中心</text>
+    </view>
+  </view>
+
+  <scroll-view class="content-scroll" type="list" style="padding-top:{{statusBarHeight + 44}}px;">
+    <!-- VIP 横幅 -->
+    <view class="vip-banner">
+      <text class="vip-banner-title" wx:if="{{!isVip}}">开通会员，畅享全部短剧</text>
+      <text class="vip-banner-title" wx:else>您是尊贵的VIP会员</text>
+      <text class="vip-banner-sub" wx:if="{{isVip}}">到期时间：{{vipExpireTime}}</text>
+    </view>
+
+    <!-- 钻石余额栏 -->
+    <view class="diamond-bar">
+      <view class="diamond-left">
+        <image class="diamond-icon" src="{{icons.diamond}}" mode="aspectFit" />
+        <text class="diamond-text">钻石余额：{{diamondBalance}}</text>
+      </view>
+      <text class="diamond-link" bind:tap="onGoCheckIn">签到获取 ›</text>
+    </view>
+
+    <!-- 选择套餐 -->
+    <text class="section-title">选择套餐</text>
+    <view class="plan-list">
+      <view
+        class="plan-card {{selectedPlanIndex === index ? 'selected' : ''}}"
+        wx:for="{{plans}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bind:tap="onSelectPlan"
+      >
+        <view class="plan-info">
+          <text class="plan-name">{{item.name}}</text>
+          <text class="plan-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          <view class="plan-price-row">
+            <text class="plan-price">¥{{item.price}}</text>
+            <text class="plan-original" wx:if="{{item.original_price}}">¥{{item.original_price}}</text>
+          </view>
+        </view>
+        <view class="plan-buy-btn" bind:tap="onPurchasePlan" data-index="{{index}}">
+          <text>立即开通</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 钻石兑换 -->
+    <text class="section-title">钻石兑换</text>
+    <view class="exchange-list">
+      <view
+        class="exchange-item"
+        wx:for="{{exchangeOptions}}"
+        wx:key="days"
+        data-days="{{item.days}}"
+        data-diamond="{{item.diamond}}"
+        bind:tap="onExchangeVip"
+      >
+        <view class="exchange-info">
+          <text class="exchange-days">{{item.label}}VIP</text>
+          <view class="exchange-diamond-row">
+            <image class="exchange-diamond-icon" src="{{icons.diamond}}" mode="aspectFit" />
+            <text class="exchange-diamond">{{item.diamond}}</text>
+          </view>
+        </view>
+        <view class="exchange-btn">
+          <text>兑换</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 会员特权 -->
+    <text class="section-title">会员特权</text>
+    <view class="privilege-list">
+      <text class="privilege-item" wx:for="{{privileges}}" wx:key="*this">• {{item}}</text>
+    </view>
+
+    <view style="height: 80rpx;"></view>
+  </scroll-view>
+</view>

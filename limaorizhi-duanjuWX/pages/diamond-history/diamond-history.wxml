@@ -1,0 +1,54 @@
+<!-- pages/diamond-history/diamond-history.wxml -->
+<view class="history-page">
+  <!-- 导航栏 -->
+  <view class="nav-bar" style="padding-top:{{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-back" bind:tap="onBack">
+        <image class="nav-back-icon" src="{{icons.arrowBack}}" mode="aspectFit" />
+      </view>
+      <text class="nav-title">钻石记录</text>
+      <view class="nav-placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 内容区 -->
+  <scroll-view
+    class="content-scroll"
+    type="list"
+    style="padding-top:{{statusBarHeight + 44}}px;"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="onLoadMore"
+  >
+    <!-- 记录列表 -->
+    <view class="record-list" wx:if="{{records.length > 0}}">
+      <view class="record-item" wx:for="{{records}}" wx:key="id">
+        <view class="record-icon" style="background:{{item.typeColor}}1a;">
+          <image class="icon-img" src="{{item.typeIcon}}" mode="aspectFit" />
+        </view>
+        <view class="record-info">
+          <text class="record-label">{{item.typeLabel}}</text>
+          <text class="record-time">{{item.created_at}}</text>
+        </view>
+        <text class="record-amount" style="color:{{item.typeColor}}">{{item.amountText}}</text>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{!loading && records.length === 0}}">
+      <image class="empty-icon-img" src="{{icons.diamond}}" mode="aspectFit" style="opacity:0.3;" />
+      <text class="empty-text">暂无钻石记录</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!loading && records.length > 0 && !hasMore}}">
+      <text>没有更多了</text>
+    </view>
+  </scroll-view>
+</view>

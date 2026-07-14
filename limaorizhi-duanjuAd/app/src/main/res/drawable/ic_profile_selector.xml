@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 我的图标选择器 - 选中蓝色填充,未选中灰色轮廓 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:drawable="@drawable/ic_profile_active" />
+    <item android:drawable="@drawable/ic_profile_inactive" />
+</selector>

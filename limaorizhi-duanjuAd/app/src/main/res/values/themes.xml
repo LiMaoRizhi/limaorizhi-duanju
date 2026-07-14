@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- X 推特风格主题 (DayNight — 支持深色模式) -->
+    <style name="Theme.Duanju" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_primary</item>
+
+        <!-- 底部导航栏药丸背景透明 -->
+        <item name="colorSecondaryContainer">@android:color/transparent</item>
+        <item name="colorOnSecondaryContainer">@color/on_primary_variant</item>
+
+        <item name="android:textColorPrimary">@color/on_primary</item>
+        <item name="android:textColorSecondary">@color/on_primary_variant</item>
+    </style>
+
+    <!-- 顶部导航栏 Tab 文字样式 -->
+    <style name="TabTextSelected">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/tab_selected</item>
+    </style>
+
+    <style name="TabTextUnselected">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/tab_unselected</item>
+    </style>
+
+    <!-- 短剧卡片标题样式 -->
+    <style name="DramaTitle">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="DramaSubtitle">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/on_primary_variant</item>
+    </style>
+
+    <!-- 底部导航栏 active indicator 透明样式（去掉 Material3 药丸背景） -->
+    <style name="Widget.Duanju.BottomNavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Duanju.BottomNavActiveIndicator</item>
+    </style>
+
+    <!-- 覆盖药丸背景颜色为透明 -->
+    <style name="ThemeOverlay.Duanju.BottomNavActiveIndicator" parent="">
+        <item name="colorSecondaryContainer">@android:color/transparent</item>
+        <item name="colorOnSecondaryContainer">@android:color/transparent</item>
+    </style>
+
+</resources>

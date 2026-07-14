@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 收藏图标 - 来源：图标/我的收藏.txt -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path
+        android:fillColor="#2c2c2c"
+        android:pathData="M134.4,96L896,96 998.4,211.2 1011.2,211.2 896,83.2 134.4,83.2 12.8,211.2 25.6,211.2Z" />
+    <path
+        android:fillColor="#2c2c2c"
+        android:pathData="M12.8,211.2l57.6,704L960,915.2l57.6,-704L12.8,211.2 12.8,211.2 12.8,211.2zM684.8,396.8l-320,0C352,396.8 339.2,384 339.2,364.8s12.8,-25.6 25.6,-25.6l320,0c12.8,0 25.6,12.8 25.6,25.6S704,396.8 684.8,396.8L684.8,396.8 684.8,396.8z" />
+</vector>

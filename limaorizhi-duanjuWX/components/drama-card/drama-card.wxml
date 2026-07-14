@@ -1,0 +1,43 @@
+<!-- components/drama-card/drama-card.wxml -->
+<view class="drama-card" bind:tap="onTap" wx:if="{{drama}}">
+  <!-- 封面区 -->
+  <view class="cover-wrapper">
+    <image
+      class="cover-img"
+      src="{{drama.cover_url}}"
+      mode="aspectFill"
+      bind:error="onCoverError"
+    />
+    <!-- 状态徽章 -->
+    <view wx:if="{{statusText}}" class="status-badge {{statusClass}}">
+      <text>{{statusText}}</text>
+    </view>
+    <!-- 底部渐变遮罩 -->
+    <view class="gradient-overlay"></view>
+    <!-- 封面底部信息 -->
+    <view class="cover-info">
+      <text class="cover-title">{{drama.title}}</text>
+      <view class="cover-sub">
+        <text class="cover-sub-text">{{episodesText}}</text>
+        <text class="cover-sub-dot"> · </text>
+        <text class="cover-sub-text">{{playCountText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息栏 -->
+  <view class="bottom-bar" wx:if="{{showActions}}">
+    <text class="tags-text text-ellipsis">{{tagsText}}</text>
+    <view class="action-group">
+      <view class="action-btn" catch:tap="onLike">
+        <image class="action-icon-img" src="{{drama.is_liked ? iconLikeActive : iconLike}}" mode="aspectFit" />
+      </view>
+      <view class="action-btn" catch:tap="onShare">
+        <image class="action-icon-img" src="{{iconShare}}" mode="aspectFit" />
+      </view>
+      <view class="action-btn" catch:tap="onCollect">
+        <image class="action-icon-img" src="{{drama.is_collected ? iconCollectActive : iconCollect}}" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+</view>

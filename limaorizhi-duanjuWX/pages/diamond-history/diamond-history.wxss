@@ -1,0 +1,142 @@
+/* pages/diamond-history/diamond-history.wxss — 钻石记录页 */
+
+.history-page {
+  height: 100vh;
+  background: var(--color-surface);
+}
+
+/* ========== 导航栏 ========== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1rpx solid var(--color-glass-border);
+}
+.nav-content {
+  height: 44px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+}
+.nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.nav-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+.nav-placeholder {
+  width: 72rpx;
+}
+
+/* ========== 内容区 ========== */
+.content-scroll {
+  height: 100vh;
+}
+
+/* ========== 记录列表 ========== */
+.record-list {
+  margin: 24rpx;
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.record-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid var(--color-outline);
+  gap: 24rpx;
+}
+.record-item:last-child {
+  border-bottom: none;
+}
+.record-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.icon-img {
+  width: 40rpx;
+  height: 40rpx;
+}
+.record-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.record-label {
+  font-size: var(--text-base);
+  color: var(--color-on-primary);
+  font-weight: 500;
+}
+.record-time {
+  font-size: var(--text-xs);
+  color: var(--color-on-primary-variant);
+}
+.record-amount {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+/* ========== 加载中 ========== */
+.loading {
+  padding: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-primary-variant);
+  font-size: var(--text-sm);
+}
+
+/* ========== 空状态 ========== */
+.empty {
+  padding: 120rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+.empty-icon {
+  font-size: 96rpx;
+}
+.empty-icon-img {
+  width: 96rpx;
+  height: 96rpx;
+}
+.empty-text {
+  font-size: var(--text-base);
+  color: var(--color-on-primary-variant);
+}
+
+/* ========== 没有更多 ========== */
+.no-more {
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-primary-variant);
+  font-size: var(--text-xs);
+}

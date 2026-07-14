@@ -1,0 +1,38 @@
+<!-- components/skeleton/skeleton.wxml -->
+<view class="skeleton-container" wx:if="{{visible}}">
+  <!-- 卡片型骨架 -->
+  <block wx:if="{{type === 'card'}}">
+    <view class="skeleton-card" wx:for="{{items}}" wx:key="*this">
+      <view class="skeleton-cover shimmer"></view>
+      <view class="skeleton-bottom">
+        <view class="skeleton-tag shimmer"></view>
+        <view class="skeleton-btn-group">
+          <view class="skeleton-btn shimmer"></view>
+          <view class="skeleton-btn shimmer"></view>
+          <view class="skeleton-btn shimmer"></view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 网格型骨架 -->
+  <block wx:if="{{type === 'grid'}}">
+    <view class="skeleton-grid">
+      <view class="skeleton-grid-item" wx:for="{{items}}" wx:key="*this">
+        <view class="skeleton-grid-cover shimmer"></view>
+        <view class="skeleton-grid-title shimmer"></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 列表型骨架 -->
+  <block wx:if="{{type === 'list'}}">
+    <view class="skeleton-list-item" wx:for="{{items}}" wx:key="*this">
+      <view class="skeleton-list-cover shimmer"></view>
+      <view class="skeleton-list-info">
+        <view class="skeleton-list-title shimmer"></view>
+        <view class="skeleton-list-sub shimmer"></view>
+      </view>
+    </view>
+  </block>
+</view>

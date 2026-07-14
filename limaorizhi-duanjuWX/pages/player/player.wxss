@@ -1,0 +1,234 @@
+/* pages/player/player.wxss — 视频播放器页 */
+
+.player-page {
+  width: 100%;
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ========== 加载中 ========== */
+.loading {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+.loading-text {
+  font-size: var(--text-base);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ========== 视频播放区 ========== */
+.video-swiper {
+  width: 100%;
+  height: 100vh;
+}
+
+.video-wrapper {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  background: #000;
+}
+
+.video-el {
+  width: 100%;
+  height: 100vh;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100vh;
+  background: #000;
+}
+
+/* ========== 右侧操作栏 ========== */
+.action-bar {
+  position: absolute;
+  right: 24rpx;
+  bottom: 200rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40rpx;
+  z-index: 10;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.action-icon-img {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.action-label {
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 分享按钮重置 */
+.share-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  line-height: normal !important;
+  margin: 0 !important;
+}
+.share-btn::after {
+  border: none !important;
+}
+
+/* ========== 底部信息 ========== */
+.bottom-info {
+  position: absolute;
+  left: 24rpx;
+  bottom: 120rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  z-index: 10;
+  max-width: 60%;
+}
+
+.bottom-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bottom-episode {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.5);
+}
+
+/* ========== 锁定遮罩 ========== */
+.lock-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.lock-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  padding: 48rpx;
+}
+
+.lock-icon-img {
+  width: 80rpx;
+  height: 80rpx;
+}
+.lock-diamond-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 8rpx;
+}
+.lock-vip-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 8rpx;
+}
+.diamond-btn {
+  flex-direction: row;
+}
+
+.lock-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: #fff;
+}
+
+.lock-sub {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.lock-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 24rpx;
+  width: 480rpx;
+}
+
+.lock-btn {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: var(--text-base);
+  font-weight: 500;
+  border: 1rpx solid rgba(255, 255, 255, 0.25);
+}
+
+.lock-btn.primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ========== 顶部返回栏 ========== */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  padding-left: 24rpx;
+}
+
+.back-btn {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.back-icon-img {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* ========== 空状态 ========== */
+.empty {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: var(--text-base);
+}

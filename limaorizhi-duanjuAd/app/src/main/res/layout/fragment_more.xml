@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 更多页 — 功能网格(打卡签到/点赞/收藏/历史/会员/付费解锁) + 顶部毛玻璃 -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <!-- ========== 功能网格 第1行 (打卡签到/点赞/收藏) ========== -->
+        <LinearLayout
+            android:id="@+id/firstGridRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="3"
+            android:paddingTop="20dp"
+            android:paddingBottom="8dp">
+
+            <!-- 1. 打卡签到 -->
+            <LinearLayout
+                android:id="@+id/btnCheckIn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_checkin"
+                    app:tint="@color/on_primary_variant"
+                    android:contentDescription="打卡签到" />
+
+                <TextView
+                    android:id="@+id/tvCheckInLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="打卡签到"
+                    android:textColor="@color/on_primary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvCheckInDiamonds"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text=""
+                    android:textColor="#1abc9c"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 2. 我的点赞 -->
+            <LinearLayout
+                android:id="@+id/btnLikes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_more_like"
+                    app:tint="@color/on_primary_variant"
+                    android:contentDescription="我的点赞" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="我的点赞"
+                    android:textColor="@color/on_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 3. 我的收藏 -->
+            <LinearLayout
+                android:id="@+id/btnFavorites"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_more_bookmark"
+                    app:tint="@color/on_primary_variant"
+                    android:contentDescription="我的收藏" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="我的收藏"
+                    android:textColor="@color/on_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ========== 功能网格 第2行 (历史/会员/付费解锁) ========== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="3"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <!-- 4. 观看历史 -->
+            <LinearLayout
+                android:id="@+id/btnHistory"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_more_history"
+                    app:tint="@color/on_primary_variant"
+                    android:contentDescription="观看历史" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="观看历史"
+                    android:textColor="@color/on_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 5. 会员中心 -->
+            <LinearLayout
+                android:id="@+id/btnVip"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_more_vip"
+                    app:tint="@color/on_primary_variant"
+                    android:contentDescription="会员中心" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="会员中心"
+                    android:textColor="@color/on_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 6. 付费解锁 -->
+            <LinearLayout
+                android:id="@+id/btnPaidUnlock"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_more_lock"
+                    app:tint="@color/on_primary_variant"
+                    android:contentDescription="付费解锁" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="付费解锁"
+                    android:textColor="@color/on_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ========== 底部间距 ========== -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="80dp" />
+
+    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ========== 顶部毛玻璃层（无文字，纯视觉效果） ========== -->
+    <eightbitlab.com.blurview.BlurView
+        android:id="@+id/topBlurView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+
+            <!-- 玻璃底部高光线 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:background="@color/glass_border" />
+
+        </LinearLayout>
+
+    </eightbitlab.com.blurview.BlurView>
+
+</FrameLayout>

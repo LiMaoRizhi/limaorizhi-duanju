@@ -1,0 +1,71 @@
+<!-- pages/appeal/appeal.wxml -->
+<view class="appeal-page">
+  <!-- 导航栏 -->
+  <view class="nav-bar" style="padding-top:{{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-back" bind:tap="onBack">
+        <image class="nav-back-icon" src="{{icons.arrowBack}}" mode="aspectFit" />
+      </view>
+      <text class="nav-title">申诉</text>
+      <view class="nav-placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 内容区 -->
+  <scroll-view class="content-scroll" type="list" style="padding-top:{{statusBarHeight + 44}}px;">
+    <!-- 申诉类型 -->
+    <view class="form-section">
+      <text class="form-label">申诉类型</text>
+      <picker
+        class="form-picker"
+        mode="selector"
+        range="{{types}}"
+        range-key="label"
+        bindchange="onTypeChange"
+      >
+        <view class="picker-value">
+          <text>{{types[0].label}}</text>
+          <image class="picker-arrow-icon" src="{{icons.chevronRight}}" mode="aspectFit" />
+        </view>
+      </picker>
+    </view>
+
+    <!-- 申诉内容 -->
+    <view class="form-section">
+      <text class="form-label">申诉内容</text>
+      <textarea
+        class="form-textarea"
+        value="{{content}}"
+        bindinput="onContentInput"
+        placeholder="请详细描述您遇到的问题..."
+        maxlength="500"
+        placeholder-class="textarea-placeholder"
+        auto-height
+      />
+      <text class="char-count">{{content.length}}/500</text>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-section">
+      <text class="form-label">联系方式</text>
+      <input
+        class="form-input"
+        value="{{contact}}"
+        bindinput="onContactInput"
+        placeholder="手机号或微信号"
+        placeholder-class="input-placeholder"
+        maxlength="50"
+      />
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <view
+        class="submit-btn {{submitting ? 'disabled' : ''}}"
+        bind:tap="onSubmit"
+      >
+        <text class="submit-text">{{submitting ? '提交中...' : '提交申诉'}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

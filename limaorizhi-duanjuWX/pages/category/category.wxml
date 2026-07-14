@@ -1,0 +1,70 @@
+<!-- pages/category/category.wxml -->
+<view class="page">
+  <!-- 顶部毛玻璃导航栏 -->
+  <view class="nav-bar glass" style="padding-top:{{statusBarHeight}}px;">
+    <!-- 正常模式：分类标签 + 搜索图标 -->
+    <view class="nav-normal" wx:if="{{!searchMode}}">
+      <scroll-view scroll-x class="category-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="category-list">
+          <view
+            class="category-tag {{activeCategory === item.id ? 'active' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="id"
+            bind:tap="onCategoryTap"
+            data-id="{{item.id}}"
+          >
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="search-btn" bind:tap="onSearchTap">
+        <image class="search-icon-img" src="{{icons.search}}" mode="aspectFit" />
+      </view>
+    </view>
+    <!-- 搜索模式：返回 + 输入框 + 清除 -->
+    <view class="nav-search" wx:else>
+      <view class="search-back" bind:tap="onSearchBack">
+        <image class="back-icon-img" src="{{icons.arrowBack}}" mode="aspectFit" />
+      </view>
+      <input
+        class="search-input"
+        placeholder="搜索短剧"
+        value="{{searchText}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        confirm-type="search"
+        focus="{{true}}"
+      />
+      <view class="search-clear" wx:if="{{searchText}}" bind:tap="onSearchClear">
+        <image class="clear-icon-img" src="{{icons.close}}" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 短剧网格 -->
+  <scroll-view
+    class="grid-scroll"
+    type="list"
+    style="margin-top:{{navBarHeight}}px;"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="onScrollToLower"
+    lower-threshold="100"
+  >
+    <view class="grid">
+      <view class="grid-item" wx:for="{{list}}" wx:key="id" bind:tap="onDramaTap" data-id="{{item.id}}">
+        <image class="grid-cover" src="{{item.cover_url}}" mode="aspectFill" />
+        <view class="grid-info">
+          <text class="grid-title text-ellipsis">{{item.title}}</text>
+          <text class="grid-sub">共{{item.total_episodes}}集</text>
+        </view>
+      </view>
+    </view>
+    <skeleton wx:if="{{loading && list.length === 0}}" type="grid" count="4" />
+    <empty wx:if="{{!loading && list.length === 0}}" text="暂无短剧" icon="" />
+    <view class="list-footer" wx:if="{{list.length > 0}}">
+      <text class="list-footer-text">{{hasMore ? '加载中...' : '没有更多了'}}</text>
+    </view>
+  </scroll-view>
+</view>

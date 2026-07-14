@@ -1,0 +1,91 @@
+/* pages/home/home.wxss — 首页（对齐Android端：两行毛玻璃+Tab） */
+.page {
+  height: 100vh;
+  background: var(--color-background);
+}
+
+/* ========== 顶部毛玻璃导航栏 ========== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  border-bottom: 1rpx solid var(--color-glass-border);
+}
+
+/* 第一行：头像(左) + Logo(中) */
+.nav-row-1 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 32rpx;
+}
+.nav-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface-variant);
+}
+.nav-avatar-placeholder {
+  width: 36px;
+  height: 36px;
+}
+.nav-logo {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+/* 第二行：Tab 标签 */
+.nav-row-2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+}
+.nav-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-base);
+  color: var(--color-on-primary-variant);
+  padding: 0 64rpx;
+  height: 100%;
+  position: relative;
+}
+.nav-tab.active {
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80rpx;
+  height: 7rpx;
+  border-radius: 4rpx;
+  background: var(--color-primary);
+}
+
+/* ========== 内容区域 ========== */
+.content-swiper {
+  /* height set inline in WXML */
+}
+
+.list-scroll {
+  height: 100%;
+}
+
+.list-footer {
+  padding: 32rpx;
+  text-align: center;
+}
+.list-footer-text {
+  font-size: var(--text-sm);
+  color: var(--color-on-primary-variant);
+}

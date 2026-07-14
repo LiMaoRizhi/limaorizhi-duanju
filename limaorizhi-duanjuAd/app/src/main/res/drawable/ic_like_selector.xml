@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 点赞图标选择器 - 选中填充红心,未选中轮廓灰心 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:drawable="@drawable/ic_like_active" />
+    <item android:drawable="@drawable/ic_like" />
+</selector>

@@ -1,0 +1,78 @@
+<!-- pages/drama-list/drama-list.wxml -->
+<view class="list-page">
+  <!-- 导航栏 -->
+  <view class="nav-bar" style="padding-top:{{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-back" bind:tap="onBack">
+        <image class="nav-back-icon" src="{{icons.arrowBack}}" mode="aspectFit" />
+      </view>
+      <text class="nav-title">{{title}}</text>
+      <view class="nav-placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 内容区 -->
+  <scroll-view
+    class="content-scroll"
+    type="list"
+    style="padding-top:{{statusBarHeight + 44}}px;"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="onLoadMore"
+  >
+    <!-- 短剧网格 -->
+    <view class="drama-grid" wx:if="{{dramas.length > 0}}">
+      <view class="drama-item" wx:for="{{dramas}}" wx:key="id" data-id="{{item.id}}" bind:tap="onDramaTap">
+        <view class="cover-wrapper">
+          <image
+            class="cover-img"
+            src="{{item.cover_url}}"
+            mode="aspectFill"
+            lazy-load
+          />
+          <view class="badge" wx:if="{{item.is_free === 0}}">
+            <text class="badge-text">付费</text>
+          </view>
+          <view class="status-badge" wx:if="{{item.status === 'ongoing'}}">
+            <text class="status-text">连载中</text>
+          </view>
+        </view>
+        <view class="drama-info">
+          <text class="drama-title text-ellipsis">{{item.title}}</text>
+          <view class="drama-meta">
+            <text class="meta-text">{{item.episode_count}}集</text>
+            <text class="meta-dot">·</text>
+            <text class="meta-text">{{item.play_count}}次播放</text>
+          </view>
+          <!-- 历史进度 -->
+          <view class="progress-section" wx:if="{{type === 'history' && item.play_percent > 0}}">
+            <view class="progress-bar">
+              <view class="progress-fill" style="width:{{item.play_percent}}%"></view>
+            </view>
+            <text class="progress-text">{{item.play_position}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{loading}}">
+      <view class="skeleton-card" wx:for="{{[1, 2, 3, 4]}}" wx:key="*this">
+        <view class="skeleton-cover skeleton"></view>
+        <view class="skeleton-line skeleton"></view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{!loading && dramas.length === 0}}">
+      <image class="empty-icon-img" src="{{icons.arrowBack}}" mode="aspectFit" style="opacity:0.3;" />
+      <text class="empty-text">暂无内容</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!loading && dramas.length > 0 && !hasMore}}">
+      <text>没有更多了</text>
+    </view>
+  </scroll-view>
+</view>

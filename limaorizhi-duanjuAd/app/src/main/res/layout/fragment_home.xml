@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <!-- ========== ViewPager2 全屏（内容延伸到毛玻璃后方） ========== -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ========== 顶部毛玻璃导航栏（声明在 ViewPager 之后，z-order 在上层） ========== -->
+    <!-- X 推特风格: 两行布局 — 上行 Logo 居中, 下行 Tab 居中 -->
+    <eightbitlab.com.blurview.BlurView
+        android:id="@+id/topBlurView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <!-- 50% 水平参考线: 上行 Logo, 下行 Tab -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guidelineMid"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.5" />
+
+            <!-- ========== 第一行: 头像(左) + App Logo(中) ========== -->
+
+            <!-- 左侧头像 -->
+            <ImageView
+                android:id="@+id/ivAvatar"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_profile"
+                android:scaleType="centerCrop"
+                android:background="@drawable/circle_bg"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="@id/guidelineMid" />
+
+            <!-- 中间 App Logo (X 推特风格: 顶栏中央品牌图标) -->
+            <ImageView
+                android:id="@+id/ivAppLogo"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_app_logo"
+                android:scaleType="centerInside"
+                android:contentDescription="@null"
+                app:tint="@color/on_primary"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="@id/guidelineMid"
+                app:layout_constraintHorizontal_bias="0.5" />
+
+            <!-- ========== 第二行: Tab 容器 ========== -->
+
+            <!-- 中间 Tab 容器 -->
+            <LinearLayout
+                android:id="@+id/tabContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:orientation="horizontal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/guidelineMid"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <!-- 为你推荐 Tab -->
+                <TextView
+                    android:id="@+id/tabRecommend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:paddingStart="32dp"
+                    android:paddingEnd="32dp"
+                    android:text="@string/tab_recommend"
+                    style="@style/TabTextSelected" />
+
+                <!-- 关注 Tab -->
+                <TextView
+                    android:id="@+id/tabFollowing"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:paddingStart="32dp"
+                    android:paddingEnd="32dp"
+                    android:text="@string/tab_following"
+                    style="@style/TabTextUnselected" />
+            </LinearLayout>
+
+            <!-- 蓝色下划线指示器 (Twitter 风格圆角药丸) -->
+            <View
+                android:id="@+id/tabIndicator"
+                android:layout_width="40dp"
+                android:layout_height="3.5dp"
+                android:background="@drawable/tab_indicator_rounded"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- 玻璃边缘高光线 (Twitter: 1px solid rgba(0,0,0,0.08)) -->
+            <View
+                android:id="@+id/topDivider"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:background="@color/glass_border"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </eightbitlab.com.blurview.BlurView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,62 @@
+<!-- pages/more/more.wxml — 更多页（对齐Android端：2x3功能宫格） -->
+<view class="page">
+  <!-- 顶部毛玻璃（无标题文字，对齐Android的BlurView） -->
+  <view class="nav-bar glass" style="padding-top:{{statusBarHeight}}px;">
+    <view class="nav-bar-inner"></view>
+  </view>
+
+  <!-- 内容区 -->
+  <scroll-view class="content-scroll" type="list" style="padding-top:{{navBarHeight}}px;">
+    <!-- 功能宫格 第1行：打卡签到 / 我的点赞 / 我的收藏 -->
+    <view class="grid-row">
+      <view class="grid-item" bind:tap="onCheckIn">
+        <image class="grid-icon" src="{{icons.checkin}}" mode="aspectFit" />
+        <text class="grid-text">打卡签到</text>
+        <text class="grid-sub" wx:if="{{checkInStatus && checkInStatus.checked}}">连续{{checkInStatus.continuous}}天</text>
+      </view>
+      <view class="grid-item" bind:tap="onNavTo" data-url="/pages/drama-list/drama-list?type=likes">
+        <image class="grid-icon" src="{{icons.like}}" mode="aspectFit" />
+        <text class="grid-text">我的点赞</text>
+      </view>
+      <view class="grid-item" bind:tap="onNavTo" data-url="/pages/drama-list/drama-list?type=collects">
+        <image class="grid-icon" src="{{icons.collect}}" mode="aspectFit" />
+        <text class="grid-text">我的收藏</text>
+      </view>
+    </view>
+
+    <!-- 功能宫格 第2行：观看历史 / 会员中心 / 付费解锁 -->
+    <view class="grid-row">
+      <view class="grid-item" bind:tap="onNavTo" data-url="/pages/drama-list/drama-list?type=history">
+        <image class="grid-icon" src="{{icons.history}}" mode="aspectFit" />
+        <text class="grid-text">观看历史</text>
+      </view>
+      <view class="grid-item" bind:tap="onNavTo" data-url="/pages/vip/vip">
+        <image class="grid-icon" src="{{icons.vip}}" mode="aspectFit" />
+        <text class="grid-text">会员中心</text>
+      </view>
+      <view class="grid-item" bind:tap="onNavTo" data-url="/pages/drama-list/drama-list?type=paid">
+        <image class="grid-icon" src="{{icons.paid}}" mode="aspectFit" />
+        <text class="grid-text">付费解锁</text>
+      </view>
+    </view>
+
+    <view style="height: 160rpx;"></view>
+  </scroll-view>
+
+  <!-- 签到结果弹窗 -->
+  <view class="modal-mask" wx:if="{{showCheckInResult}}" bind:tap="onCloseCheckInResult">
+    <view class="modal-content" catch:tap="">
+      <view class="modal-title">签到成功</view>
+      <view class="modal-body">
+        <view class="modal-diamond-row">
+          <image class="modal-diamond-icon" src="{{icons.diamond}}" mode="aspectFit" />
+          <text class="modal-diamond">+{{checkInResult.diamonds}}</text>
+        </view>
+        <text class="modal-continuous" wx:if="{{checkInResult.continuous}}">连续签到 {{checkInResult.continuous}} 天</text>
+      </view>
+      <view class="modal-btn" bind:tap="onCloseCheckInResult">
+        <text>确定</text>
+      </view>
+    </view>
+  </view>
+</view>

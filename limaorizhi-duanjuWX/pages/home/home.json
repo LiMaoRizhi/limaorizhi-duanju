@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "drama-card": "../../components/drama-card/drama-card",
+    "skeleton": "../../components/skeleton/skeleton",
+    "empty": "../../components/empty/empty"
+  }
+}

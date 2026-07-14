@@ -1,0 +1,93 @@
+<!-- pages/player/player.wxml -->
+<view class="player-page">
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 视频播放区 -->
+  <block wx:if="{{!loading && episodes.length > 0}}">
+    <swiper
+      class="video-swiper"
+      vertical="{{true}}"
+      circular="{{false}}"
+      current="{{currentIndex}}"
+      bind:change="onSwiperChange"
+      duration="300"
+    >
+      <swiper-item wx:for="{{episodes}}" wx:key="id">
+        <view class="video-wrapper">
+          <video
+            wx:if="{{Math.abs(index - currentIndex) <= 1}}"
+            class="video-el"
+            src="{{item.video_url}}"
+            autoplay="{{index === currentIndex}}"
+            show-center-play-btn="{{true}}"
+            show-play-btn="{{true}}"
+            controls="{{true}}"
+            object-fit="contain"
+            play-btn-position="center"
+            bind:play="onVideoPlay"
+            bind:timeupdate="onVideoTimeUpdate"
+            bind:pause="onVideoPause"
+          />
+          <view wx:else class="video-placeholder"></view>
+
+          <!-- 右侧操作栏 -->
+          <view class="action-bar">
+            <view class="action-item" bind:tap="onLike">
+              <image class="action-icon-img" src="{{isLiked ? icons.likeActive : icons.like}}" mode="aspectFit" />
+              <text class="action-label">点赞</text>
+            </view>
+            <view class="action-item" bind:tap="onCollect">
+              <image class="action-icon-img" src="{{isCollected ? icons.collectActive : icons.collect}}" mode="aspectFit" />
+              <text class="action-label">收藏</text>
+            </view>
+            <button class="action-item share-btn" open-type="share">
+              <image class="action-icon-img" src="{{icons.share}}" mode="aspectFit" />
+              <text class="action-label">分享</text>
+            </button>
+          </view>
+
+          <!-- 底部信息 -->
+          <view class="bottom-info">
+            <text class="bottom-title">{{drama.title}}</text>
+            <text class="bottom-episode">第{{item.episode_no}}集 / 共{{episodes.length}}集</text>
+          </view>
+
+          <!-- 锁定遮罩 -->
+          <view class="lock-mask" wx:if="{{showLockMask && index === currentIndex}}">
+            <view class="lock-content">
+              <image class="lock-icon-img" src="{{icons.lock}}" mode="aspectFit" />
+              <text class="lock-title">本集为付费内容</text>
+              <text class="lock-sub">开通VIP免费看，或解锁本剧</text>
+              <view class="lock-actions">
+                <view class="lock-btn primary" bind:tap="onUnlockWithPay">购买本剧 ¥{{drama.price}}</view>
+                <view class="lock-btn diamond-btn" bind:tap="onUnlockWithDiamond">
+                  <image class="lock-diamond-icon" src="{{icons.diamond}}" mode="aspectFit" />
+                  <text>钻石解锁</text>
+                </view>
+                <view class="lock-btn" bind:tap="onGoVip">
+                  <image class="lock-vip-icon" src="{{icons.vip}}" mode="aspectFit" />
+                  <text>开通VIP</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </block>
+
+  <!-- 顶部返回栏 -->
+  <view class="top-bar" wx:if="{{!loading}}" style="padding-top:{{statusBarHeight}}px;" bind:tap="onBack">
+    <view class="back-btn">
+      <image class="back-icon-img" src="{{icons.arrowBack}}" mode="aspectFit" />
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{!loading && episodes.length === 0}}">
+    <text>暂无集数</text>
+  </view>
+</view>

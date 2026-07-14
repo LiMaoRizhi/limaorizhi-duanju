@@ -1,0 +1,9 @@
+<!-- components/blur-bar/blur-bar.wxml -->
+<view class="blur-bar {{mode === 'top' ? 'blur-bar-top' : 'blur-bar-bottom'}}" style="height:{{barHeight}};">
+  <!-- 状态栏占位（top 模式且 statusBar=true） -->
+  <view wx:if="{{mode === 'top' && statusBar}}" class="status-bar" style="height:{{statusBarHeight}}px;"></view>
+  <!-- 内容区 -->
+  <view class="blur-bar-content">
+    <slot></slot>
+  </view>
+</view>

@@ -1,0 +1,121 @@
+/* pages/edit-profile/edit-profile.wxss — 编辑资料 */
+
+.edit-page {
+  min-height: 100vh;
+  background: var(--color-surface);
+}
+
+/* ========== 导航栏 ========== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1rpx solid var(--color-glass-border);
+}
+.nav-content {
+  height: 44px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+}
+.nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.nav-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+.nav-save {
+  padding: 8rpx 16rpx;
+}
+.nav-save-text {
+  font-size: var(--text-base);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.nav-save-text.saving {
+  color: var(--color-on-primary-variant);
+}
+
+/* ========== 内容区 ========== */
+.content {
+  padding: 0 0 48rpx;
+}
+
+/* ========== 头像 ========== */
+.avatar-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 48rpx 32rpx;
+  background: var(--color-background);
+  margin-bottom: 24rpx;
+}
+.section-label {
+  font-size: var(--text-base);
+  color: var(--color-on-primary);
+}
+.avatar-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+}
+.avatar-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+}
+.avatar-default {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--color-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar-default-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+.avatar-arrow-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* ========== 昵称输入 ========== */
+.input-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 32rpx;
+  background: var(--color-background);
+  gap: 32rpx;
+}
+.nickname-input {
+  flex: 1;
+  font-size: var(--text-base);
+  color: var(--color-on-primary);
+  text-align: right;
+}
+.input-placeholder {
+  color: var(--color-on-primary-variant);
+}

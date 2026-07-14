@@ -1,0 +1,86 @@
+// 设计变量 - 黑白主题
+:root {
+  // 主色: 纯黑
+  --color-primary: #0a0a0a;
+  --color-primary-dark: #000000;
+  --color-primary-light: #404040;
+  --color-warning: #525252;
+  --color-danger: #b91c1c;
+  --color-success: #171717;
+
+  // 侧栏 - 白色磨砂毛玻璃
+  --sidebar-bg: rgba(255, 255, 255, 0.65);
+  --sidebar-bg-deep: rgba(255, 255, 255, 0.45);
+  --sidebar-text: #525252;
+  --sidebar-text-active: #0a0a0a;
+  --sidebar-hover: rgba(0, 0, 0, 0.04);
+  --sidebar-active-bg: rgba(59, 130, 246, 0.08);
+  --sidebar-border: rgba(0, 0, 0, 0.06);
+
+  // 内容区 - 浅灰底,衬托白色毛玻璃卡片
+  --content-bg: #f4f4f5;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-bg-solid: #ffffff;
+  --text-primary: #0a0a0a;
+  --text-secondary: #737373;
+  --border-color: #e5e5e5;
+  --border-color-light: #f0f0f0;
+
+  // 圆角
+  --radius-card: 14px;
+  --radius-btn: 8px;
+  --radius-input: 8px;
+
+  // 阴影 - 更柔和
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.08);
+
+  // 布局
+  --sidebar-width: 220px;
+  --sidebar-collapsed-width: 64px;
+  --header-height: 56px;
+}
+
+// Element Plus 主色覆盖 - 黑色
+:root {
+  --el-color-primary: #0a0a0a;
+  --el-color-primary-light-3: #3a3a3a;
+  --el-color-primary-light-5: #595959;
+  --el-color-primary-light-7: #8c8c8c;
+  --el-color-primary-light-8: #bfbfbf;
+  --el-color-primary-light-9: #e0e0e0;
+  --el-color-primary-dark-2: #000000;
+
+  // 其他语义色全部收敛为灰阶 (仅保留 danger 为深红,用于删除等危险操作)
+  --el-color-success: #171717;
+  --el-color-success-light-3: #525252;
+  --el-color-success-light-5: #737373;
+  --el-color-success-light-7: #a3a3a3;
+  --el-color-success-light-8: #d4d4d4;
+  --el-color-success-light-9: #e5e5e5;
+
+  --el-color-warning: #525252;
+  --el-color-warning-light-3: #737373;
+  --el-color-warning-light-5: #8c8c8c;
+  --el-color-warning-light-7: #a3a3a3;
+  --el-color-warning-light-8: #d4d4d4;
+  --el-color-warning-light-9: #e5e5e5;
+
+  --el-color-info: #737373;
+  --el-color-info-light-3: #8c8c8c;
+  --el-color-info-light-5: #a3a3a3;
+  --el-color-info-light-7: #bfbfbf;
+  --el-color-info-light-8: #d4d4d4;
+  --el-color-info-light-9: #e5e5e5;
+
+  --el-color-danger: #b91c1c;
+  --el-color-danger-light-3: #c53030;
+  --el-color-danger-light-5: #9b2c2c;
+  --el-color-danger-light-7: #7f1d1d;
+  --el-color-danger-light-8: #525252;
+  --el-color-danger-light-9: #e5e5e5;
+
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+}

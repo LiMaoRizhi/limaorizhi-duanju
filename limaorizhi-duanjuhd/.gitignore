@@ -1,0 +1,30 @@
+# 环境配置（含密钥，严禁提交）
+.env
+
+# 编译产物
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# 日志文件
+*.log
+backend.log
+backend_err.log
+
+# 上传文件目录（用户生成内容）
+uploads/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 依赖
+vendor/

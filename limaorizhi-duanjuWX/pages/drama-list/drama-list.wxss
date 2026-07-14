@@ -1,0 +1,207 @@
+/* pages/drama-list/drama-list.wxss — 短剧列表页 */
+
+.list-page {
+  height: 100vh;
+  background: var(--color-surface);
+}
+
+/* ========== 导航栏 ========== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1rpx solid var(--color-glass-border);
+}
+.nav-content {
+  height: 44px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+}
+.nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.nav-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+.nav-placeholder {
+  width: 72rpx;
+}
+
+/* ========== 内容区 ========== */
+.content-scroll {
+  height: 100vh;
+}
+
+/* ========== 短剧网格 ========== */
+.drama-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 24rpx;
+  gap: 24rpx;
+}
+.drama-item {
+  width: calc(50% - 12rpx);
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx var(--color-card-shadow);
+}
+.cover-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 133.33%;
+  overflow: hidden;
+}
+.cover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.badge {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.6);
+}
+.badge-text {
+  font-size: var(--text-xs);
+  color: var(--color-vip-gold);
+  font-weight: 600;
+}
+.status-badge {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-sm);
+  background: var(--color-status-ongoing);
+}
+.status-text {
+  font-size: var(--text-xs);
+  color: #fff;
+}
+.drama-info {
+  padding: 20rpx 24rpx 24rpx;
+}
+.drama-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-on-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drama-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 8rpx;
+}
+.meta-text {
+  font-size: var(--text-xs);
+  color: var(--color-on-primary-variant);
+}
+.meta-dot {
+  font-size: var(--text-xs);
+  color: var(--color-on-primary-variant);
+}
+
+/* ========== 历史进度 ========== */
+.progress-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+.progress-bar {
+  flex: 1;
+  height: 6rpx;
+  background: var(--color-surface-variant);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+.progress-text {
+  font-size: var(--text-xs);
+  color: var(--color-on-primary-variant);
+}
+
+/* ========== 骨架屏 ========== */
+.loading {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 24rpx;
+  gap: 24rpx;
+}
+.skeleton-card {
+  width: calc(50% - 12rpx);
+}
+.skeleton-cover {
+  width: 100%;
+  padding-bottom: 133.33%;
+  border-radius: var(--radius-md);
+}
+.skeleton-line {
+  width: 80%;
+  height: 32rpx;
+  margin-top: 16rpx;
+  border-radius: var(--radius-sm);
+}
+
+/* ========== 空状态 ========== */
+.empty {
+  padding: 120rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+.empty-icon {
+  font-size: 96rpx;
+}
+.empty-icon-img {
+  width: 96rpx;
+  height: 96rpx;
+}
+.empty-text {
+  font-size: var(--text-base);
+  color: var(--color-on-primary-variant);
+}
+
+/* ========== 没有更多 ========== */
+.no-more {
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-primary-variant);
+  font-size: var(--text-xs);
+}

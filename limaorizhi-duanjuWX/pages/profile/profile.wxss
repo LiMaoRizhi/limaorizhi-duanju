@@ -1,0 +1,262 @@
+/* pages/profile/profile.wxss — 个人中心 */
+
+.profile-page {
+  height: 100vh;
+  background: var(--color-surface);
+}
+
+/* ========== 导航栏 ========== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1rpx solid var(--color-glass-border);
+}
+.nav-content {
+  height: 44px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+}
+.nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.nav-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+.nav-placeholder {
+  width: 72rpx;
+}
+
+/* ========== 内容区 ========== */
+.content-scroll {
+  height: 100vh;
+}
+
+/* ========== 用户头部 ========== */
+.user-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 48rpx 32rpx;
+  background: var(--color-background);
+  gap: 24rpx;
+}
+.avatar-wrapper {
+  position: relative;
+  width: 144rpx;
+  height: 144rpx;
+}
+.user-avatar {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 50%;
+}
+.user-avatar-default {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  font-weight: 600;
+  color: #fff;
+}
+.camera-badge {
+  position: absolute;
+  right: -8rpx;
+  bottom: -8rpx;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx solid var(--color-background);
+}
+.camera-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.user-name {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+.user-phone {
+  font-size: var(--text-sm);
+  color: var(--color-on-primary-variant);
+}
+.edit-arrow-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* ========== VIP 横幅 ========== */
+.vip-banner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24rpx;
+  padding: 32rpx;
+  background: linear-gradient(135deg, #2a1a00 0%, #1a0d00 100%);
+  border-radius: var(--radius-lg);
+}
+.vip-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24rpx;
+}
+.vip-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+.vip-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.vip-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-vip-gold);
+}
+.vip-sub {
+  font-size: var(--text-xs);
+  color: rgba(244, 160, 23, 0.6);
+}
+.vip-btn {
+  padding: 12rpx 32rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-vip-gold);
+  color: #1a0d00;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* ========== 钻石余额 ========== */
+.diamond-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 24rpx 24rpx;
+  padding: 32rpx;
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+}
+.diamond-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+}
+.diamond-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.diamond-label {
+  font-size: var(--text-base);
+  color: var(--color-on-primary);
+}
+.diamond-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+}
+.diamond-amount {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.diamond-arrow-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* ========== 列表 ========== */
+.list-section {
+  margin: 0 24rpx 24rpx;
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.list-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid var(--color-outline);
+  gap: 24rpx;
+}
+.list-item:last-child {
+  border-bottom: none;
+}
+.list-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.list-label {
+  flex: 1;
+  font-size: var(--text-base);
+  color: var(--color-on-primary);
+}
+.list-arrow {
+  font-size: var(--text-base);
+  color: var(--color-on-primary-variant);
+}
+.list-arrow-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+.logout-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 12rpx;
+}
+
+/* ========== 退出登录 ========== */
+.logout-section {
+  padding: 32rpx 24rpx 64rpx;
+}
+.logout-btn {
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+}
+.logout-text {
+  font-size: var(--text-base);
+  color: var(--color-status-offline);
+}

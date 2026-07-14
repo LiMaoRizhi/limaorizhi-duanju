@@ -1,0 +1,6 @@
+<!-- components/empty/empty.wxml -->
+<view class="empty-container" wx:if="{{show}}">
+  <image wx:if="{{icon}}" class="empty-icon-img" src="{{icon}}" mode="aspectFit" style="opacity:0.3;" />
+  <text class="empty-text">{{text}}</text>
+  <slot></slot>
+</view>

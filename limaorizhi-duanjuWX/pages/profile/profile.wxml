@@ -1,0 +1,117 @@
+<!-- pages/profile/profile.wxml -->
+<view class="profile-page">
+  <!-- 导航栏 -->
+  <view class="nav-bar" style="padding-top:{{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-back" bind:tap="onBack">
+        <image class="nav-back-icon" src="{{icons.arrowBack}}" mode="aspectFit" />
+      </view>
+      <text class="nav-title">个人中心</text>
+      <view class="nav-placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 内容区 -->
+  <scroll-view class="content-scroll" type="list" style="padding-top:{{statusBarHeight + 44}}px;">
+    <!-- 用户头部 -->
+    <view class="user-header" bind:tap="onEditProfile">
+      <view class="avatar-wrapper">
+        <image
+          class="user-avatar"
+          src="{{user.avatar_url || ''}}"
+          mode="aspectFill"
+          wx:if="{{user && user.avatar_url}}"
+        />
+        <view class="user-avatar-default" wx:else>
+          <text>{{user ? user.username[0] : '客'}}</text>
+        </view>
+        <view class="camera-badge">
+          <image class="camera-icon" src="{{icons.camera}}" mode="aspectFit" />
+        </view>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{user ? user.username : '点击登录'}}</text>
+        <text class="user-phone" wx:if="{{user && user.phone}}">{{user.phone}}</text>
+        <text class="user-phone" wx:elif="{{user && user.email}}">{{user.email}}</text>
+      </view>
+      <image class="edit-arrow-icon" src="{{icons.chevronRight}}" mode="aspectFit" />
+    </view>
+
+    <!-- VIP 横幅 -->
+    <view class="vip-banner" bind:tap="onGoVip">
+      <view class="vip-left">
+        <image class="vip-icon" src="{{icons.vip}}" mode="aspectFit" />
+        <view class="vip-info">
+          <text class="vip-title" wx:if="{{isVip}}">VIP会员</text>
+          <text class="vip-title" wx:else>开通VIP会员</text>
+          <text class="vip-sub" wx:if="{{isVip}}">到期时间：{{vipExpireTime}}</text>
+          <text class="vip-sub" wx:else>解锁全部短剧，畅享观影</text>
+        </view>
+      </view>
+      <text class="vip-btn">{{isVip ? '续费' : '开通'}}</text>
+    </view>
+
+    <!-- 钻石余额 -->
+    <view class="diamond-bar" bind:tap="onGoDiamondHistory">
+      <view class="diamond-left">
+        <image class="diamond-icon" src="{{icons.diamond}}" mode="aspectFit" />
+        <text class="diamond-label">钻石余额</text>
+      </view>
+      <view class="diamond-right">
+        <text class="diamond-amount">{{diamondBalance}}</text>
+        <image class="diamond-arrow-icon" src="{{icons.chevronRight}}" mode="aspectFit" />
+      </view>
+    </view>
+
+    <!-- 功能列表 -->
+    <view class="list-section">
+      <view class="list-item" bind:tap="onGoHistory">
+        <image class="list-icon" src="{{icons.history}}" mode="aspectFit" />
+        <text class="list-label">观看历史</text>
+        <image class="list-arrow-icon" src="{{icons.chevronRight}}" mode="aspectFit" />
+      </view>
+      <view class="list-item" bind:tap="onGoCollects">
+        <image class="list-icon" src="{{icons.bookmark}}" mode="aspectFit" />
+        <text class="list-label">我的收藏</text>
+        <image class="list-arrow-icon" src="{{icons.chevronRight}}" mode="aspectFit" />
+      </view>
+      <view class="list-item" bind:tap="onGoLikes">
+        <image class="list-icon" src="{{icons.like}}" mode="aspectFit" />
+        <text class="list-label">我的点赞</text>
+        <image class="list-arrow-icon" src="{{icons.chevronRight}}" mode="aspectFit" />
+      </view>
+      <view class="list-item" bind:tap="onGoPaid">
+        <image class="list-icon" src="{{icons.paid}}" mode="aspectFit" />
+        <text class="list-label">付费短剧</text>
+        <image class="list-arrow-icon" src="{{icons.chevronRight}}" mode="aspectFit" />
+      </view>
+    </view>
+
+    <!-- 设置区 -->
+    <view class="list-section">
+      <view class="list-item" bind:tap="onGoAppeal">
+        <image class="list-icon" src="{{icons.appeal}}" mode="aspectFit" />
+        <text class="list-label">申诉</text>
+        <image class="list-arrow-icon" src="{{icons.chevronRight}}" mode="aspectFit" />
+      </view>
+      <view class="list-item" bind:tap="onClearCache">
+        <image class="list-icon" src="{{icons.cache}}" mode="aspectFit" />
+        <text class="list-label">清除缓存</text>
+        <text class="list-arrow">{{cacheSize}}</text>
+      </view>
+      <view class="list-item" bind:tap="onAbout">
+        <image class="list-icon" src="{{icons.about}}" mode="aspectFit" />
+        <text class="list-label">关于</text>
+        <image class="list-arrow-icon" src="{{icons.chevronRight}}" mode="aspectFit" />
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-section" wx:if="{{user}}">
+      <view class="logout-btn" bind:tap="onLogout">
+        <image class="logout-icon" src="{{icons.logout}}" mode="aspectFit" />
+        <text class="logout-text">退出登录</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

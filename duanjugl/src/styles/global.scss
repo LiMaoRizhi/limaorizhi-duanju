@@ -1,0 +1,239 @@
+@use './variables.scss';
+
+/* === 液态光斑形变关键帧（全局唯一，避免各组件 scoped 样式重复定义造成覆盖冲突） === */
+@keyframes liquidMorph1 {
+  0%,
+  100% {
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    border-radius: 58% 42% 33% 67% / 63% 59% 41% 37%;
+    transform: translate(50px, -40px) rotate(120deg) scale(1.08);
+  }
+  66% {
+    border-radius: 33% 67% 58% 42% / 56% 37% 63% 44%;
+    transform: translate(-40px, 50px) rotate(240deg) scale(0.94);
+  }
+}
+
+@keyframes liquidMorph2 {
+  0%,
+  100% {
+    border-radius: 60% 40% 57% 43% / 47% 62% 38% 53%;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    border-radius: 40% 60% 33% 67% / 62% 38% 62% 38%;
+    transform: translate(-50px, 40px) rotate(-120deg) scale(1.1);
+  }
+  66% {
+    border-radius: 67% 33% 60% 40% / 38% 53% 47% 62%;
+    transform: translate(40px, -50px) rotate(-240deg) scale(0.9);
+  }
+}
+
+@keyframes liquidMorph3 {
+  0%,
+  100% {
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    border-radius: 67% 33% 40% 60% / 40% 60% 33% 67%;
+    transform: translate(30px, -20px) scale(1.12);
+  }
+  50% {
+    border-radius: 33% 67% 60% 40% / 60% 40% 67% 33%;
+    transform: translate(-20px, 30px) scale(0.88);
+  }
+  75% {
+    border-radius: 60% 40% 67% 33% / 33% 67% 40% 60%;
+    transform: translate(20px, 20px) scale(1.05);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background: var(--content-bg);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  &:hover {
+    color: var(--color-primary-dark);
+  }
+}
+
+// 数据数字字体
+.num {
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+// 滚动条美化
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  &:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+// 页面切换动画
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+// 通用容器
+.page-container {
+  padding: 20px;
+}
+
+.page-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  & > .el-input,
+  & > .el-select,
+  & > .el-date-editor {
+    width: auto;
+    min-width: 180px;
+  }
+  .toolbar-spacer {
+    flex: 1;
+  }
+}
+
+.table-cover {
+  width: 60px;
+  height: 80px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #f0f2f5;
+  cursor: pointer;
+  transition: transform 0.2s;
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// 隐藏文件 input
+.upload-hidden {
+  display: none;
+}
+
+// 媒体网格
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+// 状态徽标小圆点
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* === Element Plus 标签全局灰阶覆盖 === */
+/* 让 StatusTag 中的 success/warning/info/primary 全部表现为黑白灰,danger 保留深红 */
+.el-tag {
+  &.el-tag--success {
+    --el-tag-bg-color: #f5f5f5;
+    --el-tag-border-color: #e5e5e5;
+    --el-tag-text-color: #0a0a0a;
+  }
+  &.el-tag--primary {
+    --el-tag-bg-color: #f5f5f5;
+    --el-tag-border-color: #e5e5e5;
+    --el-tag-text-color: #171717;
+  }
+  &.el-tag--warning {
+    --el-tag-bg-color: #f5f5f5;
+    --el-tag-border-color: #e5e5e5;
+    --el-tag-text-color: #525252;
+  }
+  &.el-tag--info {
+    --el-tag-bg-color: #f5f5f5;
+    --el-tag-border-color: #e5e5e5;
+    --el-tag-text-color: #737373;
+  }
+  &.el-tag--danger {
+    --el-tag-bg-color: #fef2f2;
+    --el-tag-border-color: #fecaca;
+    --el-tag-text-color: #b91c1c;
+  }
+}
+
+/* === Element Plus Switch 黑白主题 === */
+.el-switch {
+  &.is-checked {
+    .el-switch__core {
+      background-color: #0a0a0a !important;
+      border-color: #0a0a0a !important;
+    }
+  }
+}
+
+/* === 按钮微调: default 按钮 hover 用浅灰 === */
+.el-button:not(.el-button--primary):not(.el-button--danger):not(.el-button--success):not(.el-button--warning):not(.el-button--info) {
+  &:hover {
+    background-color: #f5f5f5;
+    border-color: #d4d4d4;
+    color: #0a0a0a;
+  }
+  &.is-active {
+    background-color: #f5f5f5;
+    border-color: #d4d4d4;
+    color: #0a0a0a;
+  }
+}

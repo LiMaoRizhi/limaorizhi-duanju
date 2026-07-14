@@ -1,0 +1,118 @@
+/* components/drama-card/drama-card.wxss */
+.drama-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1rpx solid var(--color-glass-border);
+  box-shadow: 0 2rpx 12rpx var(--color-card-shadow);
+  margin: 12rpx 24rpx;
+}
+
+/* ========== 封面区 ========== */
+.cover-wrapper {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  overflow: hidden;
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+  background: var(--color-surface-variant);
+}
+
+/* 状态徽章 */
+.status-badge {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  color: #fff;
+  font-weight: 600;
+}
+.status-ongoing {
+  background: rgba(0, 186, 124, 0.9);
+}
+.status-upcoming {
+  background: rgba(244, 160, 23, 0.9);
+}
+.status-offline {
+  background: rgba(249, 24, 128, 0.9);
+}
+
+/* 底部渐变遮罩 */
+.gradient-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 160rpx;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+}
+
+/* 封面底部信息 */
+.cover-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24rpx;
+}
+.cover-title {
+  color: #fff;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cover-sub {
+  flex-direction: row;
+  margin-top: 8rpx;
+}
+.cover-sub-text {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--text-sm);
+}
+.cover-sub-dot {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--text-sm);
+  margin: 0 4rpx;
+}
+
+/* ========== 底部信息栏 ========== */
+.bottom-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24rpx;
+}
+.tags-text {
+  flex: 1;
+  font-size: var(--text-sm);
+  color: var(--color-on-primary-variant);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.action-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32rpx;
+}
+.action-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.action-icon-img {
+  width: 36rpx;
+  height: 36rpx;
+}

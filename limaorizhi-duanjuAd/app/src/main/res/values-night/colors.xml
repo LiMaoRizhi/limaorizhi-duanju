@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- X 推特深色主题配色 (Dark mode) -->
+    <color name="background">#15181C</color>
+    <color name="surface">#1e2227</color>
+    <color name="surface_variant">#212830</color>
+
+    <color name="on_primary">#e7e9ea</color>
+    <color name="on_primary_variant">#71767b</color>
+
+    <color name="outline">#38444d</color>
+
+    <!-- 玻璃质感颜色 — 降低不透明度让模糊更可见 -->
+    <color name="glass_bg">#9915181C</color>
+    <color name="glass_border">#1AFFFFFF</color>
+    <color name="glass_border_dark">#1AFFFFFF</color>
+    <color name="glass_highlight">#33FFFFFF</color>
+
+    <!-- 卡片阴影 -->
+    <color name="card_shadow">#1AFFFFFF</color>
+
+    <!-- Tab 指示器颜色 -->
+    <color name="tab_selected">@color/on_primary</color>
+    <color name="tab_unselected">@color/on_primary_variant</color>
+</resources>

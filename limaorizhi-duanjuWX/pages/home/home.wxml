@@ -1,0 +1,87 @@
+<!-- pages/home/home.wxml -->
+<view class="page">
+  <!-- 顶部毛玻璃导航栏 -->
+  <view class="nav-bar glass" style="padding-top:{{statusBarHeight}}px;">
+    <!-- 第一行：头像 + Logo -->
+    <view class="nav-row-1">
+      <image class="nav-avatar" src="{{userAvatar || icons.profile}}" bind:tap="onAvatarTap" mode="aspectFill"></image>
+      <image class="nav-logo" src="{{icons.appLogo}}" mode="aspectFit"></image>
+      <view class="nav-avatar-placeholder"></view>
+    </view>
+    <!-- 第二行：Tab 标签 -->
+    <view class="nav-row-2">
+      <view class="nav-tab {{activeTab === 0 ? 'active' : ''}}" bind:tap="onTabTap" data-index="0">
+        <text>为你推荐</text>
+      </view>
+      <view class="nav-tab {{activeTab === 1 ? 'active' : ''}}" bind:tap="onTabTap" data-index="1">
+        <text>关注</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区域：Swiper 横向切换 -->
+  <swiper
+    class="content-swiper"
+    current="{{activeTab}}"
+    bind:change="onSwiperChange"
+    circular="{{false}}"
+    duration="300"
+    style="margin-top:{{homeNavHeight}}px; height: calc(100vh - {{homeNavHeight}}px);"
+  >
+    <!-- 推荐列表 -->
+    <swiper-item>
+      <scroll-view
+        class="list-scroll"
+        type="list"
+        refresher-enabled="{{true}}"
+        refresher-triggered="{{refreshing}}"
+        bindrefresherrefresh="onRefresh"
+        bindscrolltolower="onScrollToLower"
+        lower-threshold="100"
+      >
+        <drama-card
+          wx:for="{{recommend.list}}"
+          wx:key="id"
+          drama="{{item}}"
+          bind:tap="onDramaTap"
+          bind:like="onDramaLike"
+          bind:collect="onDramaCollect"
+          bind:share="onDramaShare"
+        />
+        <skeleton wx:if="{{recommend.loading && recommend.list.length === 0}}" type="card" count="3" />
+        <empty wx:if="{{!recommend.loading && recommend.list.length === 0}}" text="暂无推荐内容" icon="" />
+        <view class="list-footer" wx:if="{{recommend.list.length > 0}}">
+          <text class="list-footer-text">{{recommend.hasMore ? '加载中...' : '没有更多了'}}</text>
+        </view>
+      </scroll-view>
+    </swiper-item>
+
+    <!-- 关注列表 -->
+    <swiper-item>
+      <scroll-view
+        class="list-scroll"
+        type="list"
+        refresher-enabled="{{true}}"
+        refresher-triggered="{{refreshing}}"
+        bindrefresherrefresh="onRefresh"
+        bindscrolltolower="onScrollToLower"
+        lower-threshold="100"
+      >
+        <drama-card
+          wx:for="{{following.list}}"
+          wx:key="id"
+          drama="{{item}}"
+          bind:tap="onDramaTap"
+          bind:like="onDramaLike"
+          bind:collect="onDramaCollect"
+          bind:share="onDramaShare"
+        />
+        <skeleton wx:if="{{following.loading && following.list.length === 0}}" type="card" count="3" />
+        <empty wx:if="{{!following.loading && following.list.length === 0}}" text="暂无关注内容" icon="" />
+        <view class="list-footer" wx:if="{{following.list.length > 0}}">
+          <text class="list-footer-text">{{following.hasMore ? '加载中...' : '没有更多了'}}</text>
+        </view>
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+</view>

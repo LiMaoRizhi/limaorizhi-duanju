@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 我的图标 - 选中状态(填充版) - 来自用户提供的 SVG -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M511.99990859,269.82361426m-207.82361426,0a207.82361426,207.82361426 0,1 0,415.64722853 0 207.82361426,207.82361426 0,1 0,-415.64722853 0Z" />
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M921.55004052,841.91612012c0,145.5167083 -183.36491455,118.01448281 -409.55013193,118.01448281S102.44977666,987.4328293 102.44977666,841.91612012s183.36491455,-263.48096777 409.55013193,-263.48096778 409.55013193,117.96425948 409.55013194,263.48096778z" />
+</vector>

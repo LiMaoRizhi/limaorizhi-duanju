@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- X 推特浅色主题配色 (Light mode - 白色背景) -->
+    <color name="background">#ffffff</color>
+    <color name="surface">#f7f9f9</color>
+    <color name="surface_variant">#eff3f4</color>
+
+    <color name="primary">#1d9bf0</color>
+    <color name="on_primary">#0f1419</color>
+    <color name="on_primary_variant">#536471</color>
+
+    <color name="outline">#cfd9de</color>
+
+    <!-- 玻璃质感颜色 -->
+    <color name="glass_bg">#CCF7F9F9</color>
+    <color name="glass_border">#14000000</color>
+    <color name="glass_border_dark">#1AFFFFFF</color>
+    <color name="glass_highlight">#33FFFFFF</color>
+
+    <!-- 卡片阴影 -->
+    <color name="card_shadow">#0D000000</color>
+
+    <color name="white">#ffffff</color>
+    <color name="black">#000000</color>
+    <color name="red_like">#f91880</color>
+
+    <!-- 短剧发布状态徽章颜色 -->
+    <color name="status_ongoing">#00ba7c</color>
+    <color name="status_upcoming">#f4a017</color>
+    <color name="status_offline">#f91880</color>
+
+    <!-- Tab 指示器颜色 -->
+    <color name="tab_indicator">@color/primary</color>
+    <color name="tab_selected">@color/on_primary</color>
+    <color name="tab_unselected">@color/on_primary_variant</color>
+</resources>
